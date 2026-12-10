@@ -1,3 +1,4 @@
+import asyncio
 import os
 import random
 import re
@@ -82,6 +83,7 @@ def main():
     if not TOKEN:
         print("错误：未找到 BOT_TOKEN 环境变量！")
         return
+    asyncio.set_event_loop(asyncio.new_event_loop())
     threading.Thread(target=run_web_server, daemon=True).start()
     app = Application.builder().token(TOKEN).build()
     app.add_handler(MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS, welcome_new_member))
